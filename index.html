@@ -78,6 +78,13 @@ footer{font-size:13px;padding:20px max(5vw,16px);color:var(--mute)}
 @media(max-width:900px){.case{grid-template-columns:minmax(0,1fr)}.games,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.jobs,.games,.skills{grid-template-columns:minmax(0,1fr)}nav a.hide{display:none}}
 
+
+.timeline{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;position:relative;padding-left:34px;max-width:920px}
+.timeline::before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--acc),color-mix(in srgb,var(--acc) 15%,var(--line)))}
+.timeline .job{position:relative}
+.timeline .job::before{content:"";position:absolute;left:-31px;top:27px;width:12px;height:12px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px var(--bg)}
+.timeline .when{color:var(--accInk);font-weight:600}
+.jtags{margin:4px 0 10px}.jtags .tag{font-size:12.5px}
 /* motion */
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .hero h1,.hero .role,.hero .lede,.hero .btns{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
@@ -113,12 +120,14 @@ footer{font-size:13px;padding:20px max(5vw,16px);color:var(--mute)}
 
 <section class="band" id="experience"><div class="wrap">
   <h2 style="margin-bottom:24px">Experience</h2>
-  <div class="jobs">
+  <div class="jobs timeline">
     <article class="job"><div class="when">Jul 2025 – Oct 2025</div><h3>Level Designer Intern</h3><div class="co">TaleWorlds Entertainment</div>
       <p>Level design on Mount &amp; Blade II: Bannerlord, a sandbox action-RPG and strategy game from one of Turkey's leading independent studios.</p>
+      <div class="jtags"><span class="tag">Level Design</span><span class="tag">Layout &amp; Flow</span><span class="tag">Player Navigation</span><span class="tag">Playtesting</span></div>
       <a href="https://www.taleworlds.com/en/Games/Bannerlord" style="font-weight:600;color:var(--accInk)">About Bannerlord</a></article>
     <article class="job"><div class="when">Mar 2025 – Jun 2025</div><h3>Game Developer Intern</h3><div class="co">Eudemonia Games</div>
       <p>Unity development on Shatterwake: Ascension, an AI-native D&amp;D sandbox MMO that brings the creative freedom of tabletop play to PC.</p>
+      <div class="jtags"><span class="tag">Unity</span><span class="tag">C#</span><span class="tag">Gameplay Systems</span><span class="tag">AI-driven Features</span></div>
       <a href="https://shatterwakeascension.com/" style="font-weight:600;color:var(--accInk)">shatterwakeascension.com</a></article>
   </div>
 </div></section>
