@@ -306,12 +306,12 @@ const games=[
  ['Born to Die','Unreal Engine 5 · Game Jam · Game Developer','A third-person hack-and-slash shooter: a man with a fatal illness faces a zombie invasion his illness may help stop.','1LKylMyTsRCPfu0m_wHXc8MNXJURmOiUV','#8f2d3a','borntodie'],
  ['Anger Joe Mama','Unreal Engine 5 · Game Jam · Game Developer','A comedy hack-and-slash: get revenge on an evil stepmother by breaking everything in the house.','1XEBJe4cbMQjwfXLMhIkSLb603dw10F-F','#6b4bd6','angryjoemama']];
 const roles={
- 'Tiny Planets':'Designed the space layout and where each planet sits, built the UI system and main menu, and helped shape the core concept and mechanics.',
- 'Hokkaido':'Designed every level, from platforms to puzzles, and programmed the movement, vine swinging and platforming mechanics.',
- 'Carrot Cake':'My concept and design from start to finish: all level design, the farming mechanics and a day/night cycle.',
- 'Sandstorm':'Solo project. I made everything: game and level design, movement mechanics, the difficulty curve and the theme.',
- 'Born to Die':'Game jam game built around the jam theme. I programmed the movement, shooting, enemy behavior and animations, and the UI.',
- 'Anger Joe Mama':'Game jam game built around the jam theme. I programmed the movement, interactions, melee combat and the UI.'};
+ 'Tiny Planets':'Designed the space environment and planet layout, built the complete UI system and main menu, and contributed to the core concept and mechanics.',
+ 'Hokkaido':'Owned level design end to end, from platforming sections to puzzles, and implemented the character movement, vine-swing and platforming mechanics.',
+ 'Carrot Cake':'Led the concept and game design, designed every level, and implemented the farming systems and a day/night cycle.',
+ 'Sandstorm':'Developed independently from concept to playable build, covering game and level design, movement mechanics, difficulty curve and overall theme.',
+ 'Born to Die':'Built for a game jam around the event theme. Implemented player movement and shooting, enemy behavior and animation, and the UI system.',
+ 'Anger Joe Mama':'Built for a game jam around the event theme. Implemented player movement, object interactions, melee combat and the UI system.'};
 const thumb=(c,i)=>`<svg class="thumb" viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="120" fill="${c}"/>${[0,1,2,3].map(k=>`<rect x="${20+k*70+(i*13)%30}" y="${60-((k+i)%3)*18}" width="${44+((k*i)%3)*10}" height="${70+((k+i)%3)*18}" rx="3" fill="#fff" opacity="${.12+k*.05}"/>`).join('')}<circle cx="${240-(i*23)%120}" cy="34" r="12" fill="#fff" opacity=".85"/></svg>`;
 document.getElementById('gamelist').innerHTML=games.map((g,i)=>`<article class="game">${g[5]?`<video controls preload="none" playsinline poster="media/${g[5]}.jpg"><source src="media/${g[5]}.mp4" type="video/mp4"></video>`:g[6]?`<img class="cover" src="media/${g[6]}.jpg" alt="${g[0]} screenshot" loading="lazy">`:thumb(g[4],i)}<div class="body"><h3>${g[0]}</h3><div class="meta">${g[1]}</div><p>${g[2]}</p>${roles[g[0]]?`<div class="myrole"><b>My role</b>${roles[g[0]]}</div>`:''}${g[5]?'':`<div class="links"><a href="${D}${g[3]}/view">Watch video on Drive</a></div>`}</div></article>`).join('');
 }
