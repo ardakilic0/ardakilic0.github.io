@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>document.documentElement.classList.add("js")</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arda Kılıç · Portfolio</title>
@@ -76,6 +77,23 @@ video,.shot{display:block;width:100%;height:auto;border-radius:8px;background:#0
 footer{font-size:13px;padding:20px max(5vw,16px);color:var(--mute)}
 @media(max-width:900px){.case{grid-template-columns:minmax(0,1fr)}.games,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.jobs,.games,.skills{grid-template-columns:minmax(0,1fr)}nav a.hide{display:none}}
+
+/* motion */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero h1,.hero .role,.hero .lede,.hero .btns{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hero .role{animation-delay:.1s}.hero .lede{animation-delay:.2s}.hero .btns{animation-delay:.3s}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.job,.case,.game{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.game .cover,.strip img{transition:transform .4s ease}
+@media(hover:hover){
+.job:hover,.game:hover{transform:translateY(-4px);box-shadow:0 10px 28px rgba(0,0,0,.18);border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}
+.case:hover{box-shadow:0 10px 28px rgba(0,0,0,.14)}
+.game:hover .cover{transform:scale(1.04)}
+.strip figure:hover img{transform:scale(1.03)}
+.btn{transition:transform .2s ease,opacity .2s ease}.btn:hover{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -260,6 +278,15 @@ const games=[
  ['Anger Joe Mama','Unreal Engine 5 · Game Developer','A comedy hack-and-slash: get revenge on an evil stepmother by breaking everything in the house.','1XEBJe4cbMQjwfXLMhIkSLb603dw10F-F','#6b4bd6','angryjoemama']];
 const thumb=(c,i)=>`<svg class="thumb" viewBox="0 0 300 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="120" fill="${c}"/>${[0,1,2,3].map(k=>`<rect x="${20+k*70+(i*13)%30}" y="${60-((k+i)%3)*18}" width="${44+((k*i)%3)*10}" height="${70+((k+i)%3)*18}" rx="3" fill="#fff" opacity="${.12+k*.05}"/>`).join('')}<circle cx="${240-(i*23)%120}" cy="34" r="12" fill="#fff" opacity=".85"/></svg>`;
 document.getElementById('gamelist').innerHTML=games.map((g,i)=>`<article class="game">${g[5]?`<video controls preload="none" playsinline poster="media/${g[5]}.jpg"><source src="media/${g[5]}.mp4" type="video/mp4"></video>`:g[6]?`<img class="cover" src="media/${g[6]}.jpg" alt="${g[0]} screenshot" loading="lazy">`:thumb(g[4],i)}<div class="body"><h3>${g[0]}</h3><div class="meta">${g[1]}</div><p>${g[2]}</p>${g[5]?'':`<div class="links"><a href="${D}${g[3]}/view">Watch video on Drive</a></div>`}</div></article>`).join('');
+}
+
+{
+const els=[...document.querySelectorAll('section h2, .job, .case, .game, .skills > div')];
+els.forEach(el=>{el.classList.add('reveal');const sib=[...el.parentElement.children].filter(c=>c.matches('.job,.game,.skills > div'));const i=sib.indexOf(el);if(i>0)el.style.transitionDelay=(i%3)*90+'ms'});
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(el=>io.observe(el));
+}else els.forEach(el=>el.classList.add('in'));
 }
 </script>
 </body>
