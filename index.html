@@ -81,7 +81,7 @@ footer{font-size:13px;padding:20px max(5vw,16px);color:var(--mute)}
 
 .timeline{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;position:relative;padding-left:34px;max-width:920px}
 .timeline::before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:2px;background:var(--line)}
-.tl-fill{position:absolute;left:9px;top:10px;width:2px;height:0;background:var(--acc);border-radius:2px;box-shadow:0 0 8px color-mix(in srgb,var(--acc) 60%,transparent)}
+.tl-fill{position:absolute;left:9px;top:10px;bottom:10px;width:2px;transform:scaleY(0);transform-origin:top;will-change:transform;background:var(--acc);border-radius:2px;box-shadow:0 0 8px color-mix(in srgb,var(--acc) 60%,transparent)}
 .timeline .job{position:relative}
 .timeline .job::before{content:"";position:absolute;left:-31px;top:27px;width:12px;height:12px;border-radius:50%;background:var(--line);box-shadow:0 0 0 5px var(--bg);transition:background .3s ease}
 .timeline .job.on::before{background:var(--acc);animation:pulse .7s ease-out 1}
@@ -304,15 +304,22 @@ if('IntersectionObserver' in window){
 {
 const tl=document.querySelector('.timeline'),fill=tl&&tl.querySelector('.tl-fill'),jobs=tl?[...tl.querySelectorAll('.job')]:[];
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let ticking=false;
-function upd(){
-  ticking=false;
+let cur=0,target=0,running=false;
+function measure(){
   const r=tl.getBoundingClientRect(),max=r.height-20;
-  let h=still?max:Math.max(0,Math.min(max,innerHeight*0.65-r.top-10));
-  fill.style.height=h+'px';
-  jobs.forEach(j=>{const reached=h>=j.offsetTop+27-10;j.classList.toggle('on',reached)});
+  target=still?max:Math.max(0,Math.min(max,innerHeight*0.65-r.top-10));
+  return max;
 }
-if(tl&&fill){addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd();}
+function frame(){
+  const max=measure();
+  cur+= (target-cur)*0.12;
+  if(Math.abs(target-cur)<0.4)cur=target;
+  fill.style.transform='scaleY('+(max>0?cur/max:0)+')';
+  jobs.forEach(j=>j.classList.toggle('on',cur>=j.offsetTop+27-10));
+  if(cur!==target)requestAnimationFrame(frame);else running=false;
+}
+function kick(){if(!running){running=true;requestAnimationFrame(frame)}}
+if(tl&&fill){addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);if(still){measure();cur=target;}kick();}
 }
 </script>
 </body>
