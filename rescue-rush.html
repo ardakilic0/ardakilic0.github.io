@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#101317">
+<title>Rescue Rush · Arda Kılıç</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f8,#101317);--ink:light-dark(#14171c,#e9ecf0);--mute:light-dark(#596270,#9aa4b1);--line:light-dark(#d9dee4,#262d36);--acc:#ff5a1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+header{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:1100px;margin:0 auto;padding:10px max(4vw,16px);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.back{color:var(--mute);text-decoration:none;font-weight:600;padding:10px 0;margin-right:auto}
+.back:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:6px;font-weight:600;text-decoration:none;background:var(--acc);color:#fff}
+.btn:focus-visible,.back:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+main{max-width:1100px;margin:0 auto;padding:24px max(4vw,16px) 48px}
+h1{font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:32px;margin:0 0 20px}
+.page{display:block;width:100%;height:auto;background:#fff;border-radius:4px;box-shadow:0 2px 12px rgba(0,0,0,.15);margin-bottom:20px}
+.sub{color:var(--mute);margin:-12px 0 24px}
+.page{border-radius:8px}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <a class="back" href="./#work">← Arda Kılıç</a>
+  <a class="btn" id="dl" href="Rescue_Rush_Arda_Kilic.pdf" download="Rescue_Rush_Arda_Kilic.pdf"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1zM5 19h14a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2z"/></svg>Download PDF</a>
+</div></header>
+<main>
+  <h1>Rescue Rush</h1>
+  <p class="sub">Hybrid-casual puzzle concept and MVP plan · 17 slides</p>
+  <img class="page" src="img/slides/rescue/s-01.jpg" alt="Rescue Rush slide 1" width="1440" height="810">
+  <img class="page" src="img/slides/rescue/s-02.jpg" alt="Rescue Rush slide 2" width="1440" height="810">
+  <img class="page" src="img/slides/rescue/s-03.jpg" alt="Rescue Rush slide 3" width="1440" height="810" loading="lazy">
+  <img class="page" src="img/slides/rescue/s-04.jpg" alt="Rescue Rush slide 4" width="1440" height="810" loading="lazy">
+  <img class="page" src="img/slides/rescue/s-05.jpg" alt="Rescue Rush slide 5" width="1440" height="810" loading="lazy">
+  <img class="page" src="img/slides/rescue/s-06.jpg" alt="Rescue Rush slide 6" width="1440" height="810" loading="lazy">
+  <img class="page" src="img/slides/rescue/s-07.jpg" alt="Rescue Rush slide 7" width="1440" height="810" loading="lazy">
+  <img class="page" src="img/slides/rescue/s-08.jpg" alt="Rescue Rush slide 8" width="1440" height="810" loading="lazy">
+  <img class="page" src="img/slides/rescue/s-09.jpg" alt="Rescue Rush slide 9" width="1440" height="810" loading="lazy">
+  <img class="page" src="img/slides/rescue/s-10.jpg" alt="Rescue Rush slide 10" width="1440" height="810" loading="lazy">
+  <img class="page" src="img/slides/rescue/s-11.jpg" alt="Rescue Rush slide 11" width="1440" height="810" loading="lazy">
+  <img class="page" src="img/slides/rescue/s-12.jpg" alt="Rescue Rush slide 12" width="1440" height="810" loading="lazy">
+  <img class="page" src="img/slides/rescue/s-13.jpg" alt="Rescue Rush slide 13" width="1440" height="810" loading="lazy">
+  <img class="page" src="img/slides/rescue/s-14.jpg" alt="Rescue Rush slide 14" width="1440" height="810" loading="lazy">
+  <img class="page" src="img/slides/rescue/s-15.jpg" alt="Rescue Rush slide 15" width="1440" height="810" loading="lazy">
+  <img class="page" src="img/slides/rescue/s-16.jpg" alt="Rescue Rush slide 16" width="1440" height="810" loading="lazy">
+  <img class="page" src="img/slides/rescue/s-17.jpg" alt="Rescue Rush slide 17" width="1440" height="810" loading="lazy">
+</main>
+<script>
+{
+const b=document.getElementById('dl'),url=b.getAttribute('href'),name='Rescue_Rush_Arda_Kilic.pdf';
+const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let file=null;
+fetch(url,{cache:'no-store'}).then(r=>r.ok?r.blob():null).then(bl=>{if(bl)file=new File([bl],name,{type:'application/pdf'})}).catch(()=>{});
+function save(bl){
+  const u=URL.createObjectURL(new Blob([bl],{type:'application/octet-stream'})),a=document.createElement('a');
+  a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),4000);
+}
+b.addEventListener('click',e=>{
+  e.preventDefault();
+  if(ios&&file&&navigator.canShare&&navigator.canShare({files:[file]})){
+    navigator.share({files:[file],title:name}).catch(()=>{});return;
+  }
+  if(file){save(file);return}
+  fetch(url).then(r=>r.blob()).then(save).catch(()=>{location.href=url});
+});
+}
+</script>
+</body>
+</html>
